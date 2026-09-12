@@ -6,6 +6,8 @@ public class Node {
     
     String id;
     List<String> links;
+    int fftCount = 0;
+    int dacCount = 0;
 
     public Node(String id, List<String> links) {
         this.id = id;
