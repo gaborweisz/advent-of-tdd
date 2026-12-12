@@ -7,116 +7,113 @@ import java.util.List;
 
 import static org.hamcrest.Matchers.equalTo;
 
-public class TestSolverPart1 {
+public class TestSolverPart2 {
 
     private void assertSquares(List<String> inputRows, int expected) {
-        MatcherAssert.assertThat(new SolverPart1().solve(inputRows), equalTo(expected));
+        MatcherAssert.assertThat(new SolverPart2().solve(inputRows), equalTo(expected));
     }
 
     // ---- maps containing one square ----
 
     @Test
-    void test_one_square_corners_of_5x5() {
+    void axisAlignedCornersSquare() {
         assertSquares(List.of(
                 "#...#",
                 ".....",
                 ".....",
                 ".....",
-                "#...#"), 1);
+                "#...#"
+        ), 1);
     }
 
     @Test
-    void test_one_square_in_non_square_map() {
+    void tiltedSquare() {
         assertSquares(List.of(
-                ".#..#",
+                ".#...",
+                "....#",
                 ".....",
-                ".....",
-                ".#..#"), 1);
+                "#....",
+                "...#."
+        ), 1);
     }
 
     @Test
-    void test_one_square_smallest_size() {
+    void diamondSquare() {
         assertSquares(List.of(
+                "..#..",
                 ".....",
+                "#...#",
                 ".....",
-                ".....",
-                ".##..",
-                ".##..",
-                "....."), 1);
+                "..#.."
+        ), 1);
     }
 
     @Test
-    void test_one_square_among_noise() {
+    void largeTiltedSquare() {
+        assertSquares(List.of(
+                "....#..",
+                ".......",
+                "#......",
+                ".......",
+                "......#",
+                ".......",
+                "..#...."
+        ), 1);
+    }
+
+    // ---- maps containing six squares (four small, one medium, one large) ----
+
+    @Test
+    void axisAlignedGridOfNinePoints() {
+        assertSquares(List.of(
+                "#..#..#",
+                ".......",
+                ".......",
+                "#..#..#",
+                ".......",
+                ".......",
+                "#..#..#"
+        ), 6);
+    }
+
+    @Test
+    void tiltedGridOfNinePoints() {
+        assertSquares(List.of(
+                "..#....",
+                "....#..",
+                ".#....#",
+                "...#...",
+                "#....#.",
+                "..#....",
+                "....#.."
+        ), 6);
+    }
+
+    // ---- irregular map ----
+
+    @Test
+    void irregularMapContainsFiveSquares() {
         assertSquares(List.of(
                 "#.###",
                 ".##.#",
                 "##.##",
                 ".#.#.",
-                ".##.#"), 1);
+                ".##.#"
+        ), 5);
     }
 
-    // ---- maps containing two squares ----
+    // ---- full map ----
 
     @Test
-    void test_two_squares_nested() {
+    void fullSevenBySevenMapContains196Squares() {
         assertSquares(List.of(
-                "#..#",
-                ".##.",
-                ".##.",
-                "#..#"), 2);
-    }
-
-    @Test
-    void test_two_squares_sharing_a_corner() {
-        assertSquares(List.of(
-                "#...#",
-                ".....",
-                "..#.#",
-                ".....",
-                "#.#.#"), 2);
-    }
-
-    @Test
-    void test_two_squares_overlapping() {
-        assertSquares(List.of(
-                "#...#..",
-                ".......",
-                "..#...#",
-                ".......",
-                "#...#..",
-                ".......",
-                "..#...#"), 2);
-    }
-
-    @Test
-    void test_two_small_squares() {
-        assertSquares(List.of(
-                ".##..",
-                ".##.#",
-                ".....",
-                "#.##.",
-                "..##."), 2);
-    }
-
-    // ---- larger examples ----
-
-    @Test
-    void test_five_squares_four_small_one_large() {
-        assertSquares(List.of(
-                "#.#.#",
-                ".....",
-                "#.#.#",
-                ".....",
-                "#.#.#"), 5);
-    }
-
-    @Test
-    void test_thirty_squares_full_map() {
-        assertSquares(List.of(
-                "#####",
-                "#####",
-                "#####",
-                "#####",
-                "#####"), 30);
+                "#######",
+                "#######",
+                "#######",
+                "#######",
+                "#######",
+                "#######",
+                "#######"
+        ), 196);
     }
 }

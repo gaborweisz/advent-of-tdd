@@ -3,26 +3,26 @@ package org.advent2026.day2;
 import org.hamcrest.MatcherAssert;
 import org.junit.jupiter.api.Test;
 
-import java.util.List;
-
 import static org.hamcrest.Matchers.equalTo;
 
-public class TestSolverPart1 {
+public class TestSolverPart2 {
     
 
     /*
-    A robot with program roygbv would travel a total distance of 11.
-    A robot with program vbgyor would travel a total distance of 30.
-    A robot with program vvvvvv would travel a total distance of 35.
+    So, the program rybryb could be rearranged into rrbbyy, giving a total distance of 32.
+    The program vrvbvg could be rearranged into rvvvbg, a total distance of 33.
+    The program groovyyoyo could be rearranged for a total distance of 55.
+    The program roygbvroygbvroygbv could be rearranged for a total distance of 103.
      */
     @Test
     void test_solve_puzzle_a() {
-        SolverPart1 solverPart1 = new SolverPart1();
+        SolverPart2 solverPart2 = new SolverPart2();
         
 
-        MatcherAssert.assertThat(solverPart1.solve("roygbv"), equalTo(11));
-        MatcherAssert.assertThat(solverPart1.solve("vbgyor"), equalTo(30));
-        MatcherAssert.assertThat(solverPart1.solve("vvvvvv"), equalTo(35));
+        MatcherAssert.assertThat(solverPart2.solve("rybryb"), equalTo(32));
+        MatcherAssert.assertThat(solverPart2.solve("vrvbvg"), equalTo(33));
+        MatcherAssert.assertThat(solverPart2.solve("groovyyoyo"), equalTo(55));
+        MatcherAssert.assertThat(solverPart2.solve("roygbvroygbvroygbv"), equalTo(103));
     }
 
 }

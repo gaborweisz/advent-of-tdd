@@ -6,14 +6,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class SolverPart1 {
+public class Solver {
     
     public static void main(String[] args) {
         var f = new FileReader();
         List<String> rows = f.readFileAndConvertToStringArray("puzzleinput_2026_day1.txt");
 
-        System.out.println("Solution for day 2026 / day 1 / a : " + new SolverPart1().mostCommonIds(rows));
-        System.out.println("Solution for day 2026 / day 1 / b: " + new SolverPart1().leastCommonIds(rows));
+        System.out.println("Solution for day 2026 / day 1 / a : " + new Solver().mostCommonIds(rows));
+        System.out.println("Solution for day 2026 / day 1 / b: " + new Solver().leastCommonIds(rows));
     }
 
     int mostCommonIds(List<String> numbers) {
